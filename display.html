@@ -42,6 +42,19 @@ button:focus-visible,select:focus-visible{outline:2px solid #777;outline-offset:
 @media(max-width:520px){main{padding-bottom:calc(45px + env(safe-area-inset-bottom))}.hero{box-shadow:0 10px 26px rgba(0,0,0,.09)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* T104 monochrome jelly surface */
+:root{color-scheme:light}
+*,*::before,*::after{filter:grayscale(1)!important}
+html,body{background:#f5f5f5!important;color:#111!important}
+.hero{background:radial-gradient(ellipse at 92% 8%,#444,transparent 36%),linear-gradient(135deg,#222,#080808)!important;border:1px solid #333;border-radius:25px}
+.card,.list{background:#fff!important;border-color:#e5e5e5!important;border-radius:20px;box-shadow:0 6px 22px #00000008}
+.avatar,.rank{background:#171717!important;color:#fff!important}
+button,select{background:#fff!important;color:#111!important;border-color:#ddd!important;border-radius:14px;transition:transform .42s cubic-bezier(.2,1.45,.35,1)!important}
+button:active{transform:scale(.93,.91)!important;transition-duration:.12s!important}
+.card,.list,.hero{transition:transform .42s cubic-bezier(.2,1.45,.35,1),box-shadow .3s ease!important}
+@keyframes jellyEnter{0%{opacity:0;transform:translateY(10px) scale(.94,.92)}62%{opacity:1;transform:translateY(-2px) scale(1.018,1.025)}82%{transform:translateY(1px) scale(.995,.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><main>
