@@ -569,7 +569,7 @@ input,textarea,select,[contenteditable="true"],[data-text-selectable="true"]{
 @media(prefers-reduced-transparency:reduce){.page-view[data-view="overview"] .hero:before,.page-view[data-view="overview"] .hero:after{opacity:.45}}
 
 
-/* T105: anchored bottom navigation + monochrome jelly refinement */
+/* T106: anchored bottom navigation + monochrome jelly refinement */
 html,body{overscroll-behavior-x:none}
 .app{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
 #mainNav{
@@ -791,7 +791,7 @@ nav button.active{
 }
 
 
-/* T105 button typography: bring labels into the button body */
+/* T106 button typography: bring labels into the button body */
 button,.ui-btn,.control-select>button{
  display:inline-flex;
  align-items:center;
@@ -816,6 +816,62 @@ button>span,button>svg,.ui-btn>span,.ui-btn>svg{flex:0 0 auto}
  .plain,.outline,.ui-btn,.actions button,.modal-actions button{padding-left:9px!important;padding-right:9px!important}
  nav button{padding-left:5px!important;padding-right:5px!important;font-size:10.5px}
 }
+
+/* T106: repair native account gate, lock text selection, preserve fixed dock */
+html,body{min-height:100%;width:100%;overflow-x:hidden}
+body.auth-required{background:#fff!important}
+body.auth-required #authGate{
+ position:fixed!important;inset:0!important;z-index:1000!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;
+ gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ padding:clamp(34px,8vh,76px) 18px calc(28px + env(safe-area-inset-bottom))!important;
+ background:#fff!important;color:#111!important;
+}
+#authGate .auth-brand{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0 auto 26px!important;text-align:center!important}
+#authGate .auth-logo{display:block!important;font-size:64px!important;line-height:1.05!important;color:#111!important}
+#authGate .auth-wordmark{display:block!important;color:#111!important}
+#authGate .auth-brand p{color:#777!important}
+#authGateSlot{display:block!important;flex:0 0 auto!important;width:min(100%,440px)!important;min-height:0!important}
+#authGate #cloudAuth{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:24px!important;overflow:visible!important;
+ background:#fff!important;color:#111!important;border:1px solid #e7e7e7!important;
+ border-radius:24px!important;box-shadow:0 12px 36px rgba(0,0,0,.07)!important;
+}
+#authGate #cloudForm{display:block!important;height:auto!important;min-height:0!important;margin-top:8px!important}
+#authGate #cloudEmail,#authGate #cloudPassword,#authGate #cloudName{
+ display:block!important;width:100%!important;height:52px!important;min-height:52px!important;
+ margin:0 0 12px!important;background:#f7f7f7!important;color:#111!important;
+}
+#authGate #cloudSignIn,#authGate #cloudRegister{display:inline-flex!important;min-height:48px!important}
+#authGate .auth-foot{display:block!important;flex:0 0 auto!important;margin:22px auto 0!important;text-align:center!important}
+#mainNav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;touch-action:pan-y!important;overflow:hidden!important;overflow-x:hidden!important;white-space:normal!important;z-index:90!important}
+#mainNav button{min-width:0!important;white-space:nowrap!important;transform-origin:center!important}
+html,body,.app,.app *{
+ -webkit-user-select:none!important;user-select:none!important;
+ -webkit-touch-callout:none!important;
+}
+input,textarea,select,[contenteditable="true"],[data-text-selectable="true"],
+.actions button{
+ -webkit-user-select:text!important;user-select:text!important;
+ -webkit-touch-callout:default!important;
+}
+@media(max-height:650px){
+ body.auth-required #authGate{padding-top:24px!important}
+ #authGate .auth-brand{margin-bottom:18px!important}
+ #authGate .auth-logo{font-size:52px!important}
+ #authGate #cloudAuth{padding:18px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #mainNav button{transition:background .2s ease,color .2s ease!important}
+ #mainNav button:active{transform:none!important}
+ .actions button:active,.ui-btn:active,.plain:active,.outline:active{
+  transform:scale(.94)!important;transition:transform .12s ease!important
+ }
+}
+
 </style>
 
 <style id="points-monochrome-jelly-t104">
@@ -847,7 +903,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 \n<body class="auth-required"><section id="authGate"><div class="auth-brand"><div class="auth-logo">P<span>.</span></div><div class="auth-wordmark">POINTS</div><p>每一分，都有迹可循。</p></div><div id="authGateSlot"></div><script>document.addEventListener("DOMContentLoaded",function(){var gate=document.getElementById("authGateSlot"),panel=document.getElementById("cloudAuth");if(gate&&panel)gate.appendChild(panel);});</script><div class="auth-foot">邮箱登录 · 个人数据 · 云端同步</div></section><main class="app">
-<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T105</div></div><div class="sub">个人云端同步 · T105</div></header>
+<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T106</div></div><div class="sub">个人云端同步 · T106</div></header>
 <section class="panel" id="cloudAuth" style="padding:18px;margin:0 0 18px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><b>邮箱账号</b><div class="muted" id="cloudStatus">尚未登录 · 等待 Supabase 项目配置</div></div>
@@ -897,7 +953,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    </div>
   </div>
   <button class="plain ui-btn primary update-check-button" id="accountCheckUpdate" type="button">检查更新</button>
-  <div id="updateStatus" class="update-status-box" role="status">当前版本 T105。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
+  <div id="updateStatus" class="update-status-box" role="status">当前版本 T106。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
   <section id="updateResult" hidden class="update-release-card">
    <div class="update-release-top">
     <div><span class="update-release-label">正式版本</span><b id="updateVersion">发现新版本</b></div>
@@ -923,7 +979,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <section class="page-view" data-view="audit"><div class="section-head"><h2>操作记录</h2><span class="sub">最近 50 条</span></div><section class="panel" id="auditHistory"></section></section>
 </main>
 <nav id="mainNav"><button class="active" type="button" data-page="overview">◉ 总览</button><button type="button" data-page="rank">▤ 排行</button><button type="button" data-page="members">♙ 成员</button><button type="button" data-page="history">≡ 流水</button><button type="button" data-page="audit">≡ 操作</button><button type="button" data-page="account">◎ 账号</button></nav>
-<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T105 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
+<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T106 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
 <div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">添加成员</h3><label class="sub">成员名称</label><input class="field" id="nameInput" maxlength="24" placeholder="输入成员名称"><label class="sub" id="groupLabel">所属分组</label><input class="field" id="groupInput" maxlength="20" placeholder="例如：一班、二班、管理员组"><label class="sub hide" id="colorLabel">头像颜色</label><select class="field hide" id="colorInput"><option value="#111111">黑色</option><option value="#555555">深灰</option><option value="#777777">灰色</option><option value="#9a9a9a">浅灰</option><option value="#333333">炭黑</option></select><label class="sub" id="amountLabel">积分数值</label><input class="field" id="amountInput" type="number" min="1" max="99999" placeholder="例如 10"><label class="sub hide" id="noteLabel">备注（选填）</label><input class="field hide" id="noteInput" maxlength="80" placeholder="例如：完成任务、迟到"><div class="modal-actions"><button class="outline" id="deleteMember" style="display:none">删除成员</button><button class="outline" id="cancel">取消</button><button class="plain" id="confirm">确认</button></div></div></div>
 <div class="modal-bg" id="detailModal"><div class="modal" style="max-height:85dvh;overflow:auto"><div style="display:flex;justify-content:space-between"><h3 id="detailName">成员详情</h3><button class="outline" id="closeDetail">关闭</button></div><div class="hero" style="margin:8px 0 14px;padding:20px"><div><small>MEMBER TOTAL POINTS</small><div class="total" id="detailPoints">0</div></div></div><div class="stats"><div class="stat"><label>累计加分</label><strong id="detailEarned">0</strong></div><div class="stat"><label>累计扣分</label><strong id="detailSpent">0</strong></div><div class="stat"><label>记录次数</label><strong id="detailCount">0</strong></div></div><div class="section-head"><h2>全部积分记录</h2></div><section class="panel" id="detailHistory"></section></div></div><script>
 const KEY='points-v1';let data=JSON.parse(localStorage.getItem(KEY)||'null')||{members:[],logs:[]};data.settings=Object.assign({maxAdd:99999,maxDeduct:99999},data.settings||{});data.audit=Array.isArray(data.audit)?data.audit:[];let mode='member',target=null;let adminMode=true;
