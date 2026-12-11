@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'POINTS',
   webDir: 'www',
   android: {
-    backgroundColor: '#f6f6f6'
+    backgroundColor: '#f5f5f5'
   }
 };
 
