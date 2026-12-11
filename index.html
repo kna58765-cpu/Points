@@ -569,7 +569,7 @@ input,textarea,select,[contenteditable="true"],[data-text-selectable="true"]{
 @media(prefers-reduced-transparency:reduce){.page-view[data-view="overview"] .hero:before,.page-view[data-view="overview"] .hero:after{opacity:.45}}
 
 
-/* T109: anchored bottom navigation + monochrome jelly refinement */
+/* T110: anchored bottom navigation + monochrome jelly refinement */
 html,body{overscroll-behavior-x:none}
 .app{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
 #mainNav{
@@ -791,7 +791,7 @@ nav button.active{
 }
 
 
-/* T109 button typography: bring labels into the button body */
+/* T110 button typography: bring labels into the button body */
 button,.ui-btn,.control-select>button{
  display:inline-flex;
  align-items:center;
@@ -817,7 +817,7 @@ button>span,button>svg,.ui-btn>span,.ui-btn>svg{flex:0 0 auto}
  nav button{padding-left:5px!important;padding-right:5px!important;font-size:10.5px}
 }
 
-/* T109: repair native account gate, lock text selection, preserve fixed dock */
+/* T110: repair native account gate, lock text selection, preserve fixed dock */
 html,body{min-height:100%;width:100%;overflow-x:hidden}
 body.auth-required{background:#fff!important}
 body.auth-required #authGate{
@@ -902,9 +902,7 @@ button:active,.ui-btn:active,.actions button:active,nav button:active{transform:
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-\n<body class="auth-required"><section id="authGate"><div class="auth-brand"><div class="auth-logo">P<span>.</span></div><div class="auth-wordmark">POINTS</div><p>每一分，都有迹可循。</p></div><div id="authGateSlot"></div><script>document.addEventListener("DOMContentLoaded",function(){var gate=document.getElementById("authGateSlot"),panel=document.getElementById("cloudAuth");if(gate&&panel)gate.appendChild(panel);});</script><div class="auth-foot">邮箱登录 · 个人数据 · 云端同步</div></section><main class="app">
-<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T109</div></div><div class="sub">个人云端同步 · T109</div></header>
-<section class="panel" id="cloudAuth" style="padding:18px;margin:0 0 18px">
+\n<body class="auth-required"><section id="authGate"><div class="auth-brand"><div class="auth-logo">P<span>.</span></div><div class="auth-wordmark">POINTS</div><p>每一分，都有迹可循。</p></div><div id="authGateSlot"><section class="panel" id="cloudAuth" style="padding:18px;margin:0 0 18px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><b>邮箱账号</b><div class="muted" id="cloudStatus">尚未登录 · 等待 Supabase 项目配置</div></div>
     <button class="outline" id="cloudLogout" type="button" hidden>退出登录</button>
@@ -919,7 +917,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     </div>
   </div>
   <div class="muted" id="cloudMessage" role="status" style="margin-top:10px">使用邮箱注册或登录，个人积分会自动同步到云端。</div>
-</section>
+</section></div><div class="auth-foot">邮箱登录 · 个人数据 · 云端同步</div></section><main class="app">
+<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T110</div></div><div class="sub">个人云端同步 · T110</div></header>
+
 <section class="page-view active" data-view="overview">
 <div><div class="sub">OVERVIEW / 总览</div><h1>让每一分，都有迹可循。</h1><div class="sub">简单、公平、清晰的个人积分管理。</div></div>
 <section class="hero"><div><small>PERSONAL TOTAL POINTS</small><div class="total" id="total">0</div></div><div class="hero-note">个人总积分<br>持续记录每一次进步</div></section>
@@ -953,7 +953,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    </div>
   </div>
   <button class="plain ui-btn primary update-check-button" id="accountCheckUpdate" type="button">检查更新</button>
-  <div id="updateStatus" class="update-status-box" role="status">当前版本 T109。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
+  <div id="updateStatus" class="update-status-box" role="status">当前版本 T110。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
   <section id="updateResult" hidden class="update-release-card">
    <div class="update-release-top">
     <div><span class="update-release-label">正式版本</span><b id="updateVersion">发现新版本</b></div>
@@ -979,7 +979,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <section class="page-view" data-view="audit"><div class="section-head"><h2>操作记录</h2><span class="sub">最近 50 条</span></div><section class="panel" id="auditHistory"></section></section>
 </main>
 <nav id="mainNav"><button class="active" type="button" data-page="overview">◉ 总览</button><button type="button" data-page="rank">▤ 排行</button><button type="button" data-page="members">♙ 成员</button><button type="button" data-page="history">≡ 流水</button><button type="button" data-page="audit">≡ 操作</button><button type="button" data-page="account">◎ 账号</button></nav>
-<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T109 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
+<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T110 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
 <div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">添加成员</h3><label class="sub">成员名称</label><input class="field" id="nameInput" maxlength="24" placeholder="输入成员名称"><label class="sub" id="groupLabel">所属分组</label><input class="field" id="groupInput" maxlength="20" placeholder="例如：一班、二班、管理员组"><label class="sub hide" id="colorLabel">头像颜色</label><select class="field hide" id="colorInput"><option value="#111111">黑色</option><option value="#555555">深灰</option><option value="#777777">灰色</option><option value="#9a9a9a">浅灰</option><option value="#333333">炭黑</option></select><label class="sub" id="amountLabel">积分数值</label><input class="field" id="amountInput" type="number" min="1" max="99999" placeholder="例如 10"><label class="sub hide" id="noteLabel">备注（选填）</label><input class="field hide" id="noteInput" maxlength="80" placeholder="例如：完成任务、迟到"><div class="modal-actions"><button class="outline" id="deleteMember" style="display:none">删除成员</button><button class="outline" id="cancel">取消</button><button class="plain" id="confirm">确认</button></div></div></div>
 <div class="modal-bg" id="detailModal"><div class="modal" style="max-height:85dvh;overflow:auto"><div style="display:flex;justify-content:space-between"><h3 id="detailName">成员详情</h3><button class="outline" id="closeDetail">关闭</button></div><div class="hero" style="margin:8px 0 14px;padding:20px"><div><small>MEMBER TOTAL POINTS</small><div class="total" id="detailPoints">0</div></div></div><div class="stats"><div class="stat"><label>累计加分</label><strong id="detailEarned">0</strong></div><div class="stat"><label>累计扣分</label><strong id="detailSpent">0</strong></div><div class="stat"><label>记录次数</label><strong id="detailCount">0</strong></div></div><div class="section-head"><h2>全部积分记录</h2></div><section class="panel" id="detailHistory"></section></div></div><script>
 const KEY='points-v1';let data=JSON.parse(localStorage.getItem(KEY)||'null')||{members:[],logs:[]};data.settings=Object.assign({maxAdd:99999,maxDeduct:99999},data.settings||{});data.audit=Array.isArray(data.audit)?data.audit:[];let mode='member',target=null;let adminMode=true;
@@ -1063,14 +1063,14 @@ let availableUpdate=null;
 let updater=null;
 let pendingToastInfo=null;
 let updateToastShown=false;
-try{updater=await import('./updater.js')}catch(e){console.error('Updater unavailable',e)}
+const updaterReady=import('./updater.js').then(module=>{updater=module}).catch(e=>{console.error('Updater unavailable',e)});
 function updateAccountIdentity(user){
  if(!accountNickname||!accountMethod)return;
  accountNickname.textContent=user?.user_metadata?.nickname||user?.email||'未登录';
  accountMethod.textContent='登录方式：'+(user?.email?'邮箱账号':'未登录');
 }
 
-authGateSlot.appendChild(cloudAuthPanel);
+if(!authGateSlot.contains(cloudAuthPanel))authGateSlot.appendChild(cloudAuthPanel);
 const authTitle=document.createElement('div');
 authTitle.className='auth-title';authTitle.textContent='欢迎回来';
 const authCaption=document.createElement('div');
@@ -1275,6 +1275,7 @@ function showUpdateToast(info){
  closeButton.onclick=event=>{event.preventDefault();event.stopPropagation();close()};
  closeTimer=setTimeout(close,6000);
 }
+await updaterReady;
 try{
  const updateInfo=updater?.consumeInstalledUpdate();
  if(updateInfo){pendingToastInfo=updateInfo;updateToastShown=true;pendingToastInfo=null;requestAnimationFrame(()=>showUpdateToast(updateInfo));}
@@ -1291,7 +1292,7 @@ logoutEl.addEventListener('click',async()=>{
 });
 accountLogoutButton?.addEventListener('click',()=>logoutEl.click());
 </script><style id="points-fixed-bottom-nav-t107">
-/* T109: hard-lock bottom navigation to the WebView viewport */
+/* T110: hard-lock bottom navigation to the WebView viewport */
 html,body{overscroll-behavior-y:none}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 body>#mainNav,#mainNav{
@@ -1308,7 +1309,7 @@ body>#mainNav,#mainNav{
 #mainNav button{flex:1 1 0!important;min-width:0!important}
 </style>
 <style id="points-ios-elastic-t108">
-/* T109: clean iOS-inspired elastic UI, stable layout and reliable account gate */
+/* T110: clean iOS-inspired elastic UI, stable layout and reliable account gate */
 :root{color-scheme:light;--ink:#111;--muted:#777;--line:#e8e8e8;--paper:#f5f5f7;--white:#fff}
 html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden;overscroll-behavior-x:none}
 body{background:var(--paper)!important;color:var(--ink)!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -1370,7 +1371,7 @@ button,.ui-btn,.plain,.outline,.member,.stat,.panel,.hero,.modal,.control-select
 </style>
 
 <style id="points-t109-native-navigation-and-scroll">
-/* T109: keep the app dock above Android system navigation and restore one-finger vertical scrolling */
+/* T110: keep the app dock above Android system navigation and restore one-finger vertical scrolling */
 html,body{
   height:auto!important;min-height:100%!important;width:100%!important;
   overflow-x:hidden!important;overflow-y:auto!important;
@@ -1402,5 +1403,21 @@ main.app{
 #mainNav button{touch-action:manipulation!important}
 body.auth-required{overflow:hidden!important}
 body.auth-required #authGate{touch-action:pan-y!important}
+</style>
+
+<style id="points-t110-auth-and-native-scroll">
+/* T110: render login form in its gate from initial HTML; never depend on relocation JS */
+#authGate{display:none}
+body.auth-required #authGate{display:flex!important;position:fixed!important;inset:0!important;z-index:2000!important;overflow-y:auto!important;overflow-x:hidden!important;justify-content:center!important;align-items:center!important}
+#authGateSlot{display:block!important;flex:0 0 auto!important;width:min(100%,440px)!important;min-height:0!important}
+#authGate #cloudAuth{display:block!important;position:relative!important;width:100%!important;max-width:440px!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#authGate #cloudForm{display:block!important;height:auto!important;min-height:0!important}
+#authGate #cloudEmail,#authGate #cloudPassword{display:block!important;visibility:visible!important;opacity:1!important}
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important}
+main.app{height:auto!important;min-height:100dvh!important;overflow:visible!important;touch-action:pan-y!important;padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+.page-view,.page-view.active,.page-view.active *{touch-action:pan-y}
+#mainNav{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important;top:auto!important;width:auto!important;min-height:62px!important;padding:7px 8px!important;border-radius:20px!important;overflow:hidden!important;touch-action:manipulation!important;transform:none!important;translate:none!important}
+#mainNav button{touch-action:manipulation!important}
+body.auth-required{overflow:hidden!important}
 </style>
 </body></html>
