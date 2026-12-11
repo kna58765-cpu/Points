@@ -150,8 +150,8 @@ jobs:
           import re
           p = Path('android/app/build.gradle')
           s = p.read_text()
-          s, code_count = re.subn(r"versionCode\s+\d+", "versionCode 75700", s, count=1)
-          s, name_count = re.subn(r"""versionName\s+["'][^"']+["']""", 'versionName "T105"', s, count=1)
+          s, code_count = re.subn(r"versionCode\s+\d+", "versionCode 75800", s, count=1)
+          s, name_count = re.subn(r"""versionName\s+["'][^"']+["']""", 'versionName "T106"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit('Could not set Android versionCode/versionName')
           p.write_text(s)
@@ -174,13 +174,13 @@ jobs:
           ACTUAL_CERT="$(printf '%s\n' "$SIGNER_OUTPUT" | sed -n 's/.*certificate SHA-256 digest: //p' | head -n 1 | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           test -n "$ACTUAL_CERT" && test "$ACTUAL_CERT" = "$EXPECTED_CERT" || { echo "APK signer fingerprint does not match the fixed POINTS signing certificate"; exit 1; }
           mkdir -p release-assets
-          cp "$APK" release-assets/POINTS-T105.apk
+          cp "$APK" release-assets/POINTS-T106.apk
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: POINTS-T105-Android-APK
-          path: release-assets/POINTS-T105.apk
+          name: POINTS-T106-Android-APK
+          path: release-assets/POINTS-T106.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -193,35 +193,35 @@ jobs:
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: POINTS-T105-Android-APK
+          name: POINTS-T106-Android-APK
           path: release-assets
 
-      - name: Replace previous T105 APK asset
+      - name: Replace previous T106 APK asset
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release delete-asset T105 POINTS-T105.apk --yes || true
+        run: gh release delete-asset T106 POINTS-T106.apk --yes || true
 
-      - name: Publish T105 release with APK
+      - name: Publish T106 release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: T105
-          name: POINTS T105
+          tag_name: T106
+          name: POINTS T106
           body: |
-            POINTS T105 正式版
+            POINTS T106 正式版
 
             - 收紧按钮文字与图标间距，统一文字居中与按钮内边距
             - 保留银白毛玻璃风格，优化按钮文字排版和触控布局
             - 优化首页空间背景层次、柔和高光与移动端触控反馈
             - 全界面统一黑白灰配色，去除彩色强调\n            - 按钮与卡片加入轻量果冻回弹动效，支持减少动态效果设置\n            - 保留个人云端同步与固定签名覆盖更新
-          files: release-assets/POINTS-T105.apk
+          files: release-assets/POINTS-T106.apk
           draft: false
           prerelease: false
           make_latest: true
 
-      - name: Explicitly mark T105 as the latest release
+      - name: Explicitly mark T106 as the latest release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RELEASE_ID=$(gh release view T105 --repo kna58765-cpu/Points --json databaseId --jq '.databaseId')
+          RELEASE_ID=$(gh release view T106 --repo kna58765-cpu/Points --json databaseId --jq '.databaseId')
           gh api --method PATCH repos/kna58765-cpu/Points/releases/$RELEASE_ID -f make_latest=true
-          gh release view T105 --repo kna58765-cpu/Points
+          gh release view T106 --repo kna58765-cpu/Points
