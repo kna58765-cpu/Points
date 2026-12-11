@@ -735,7 +735,7 @@ nav button.active{
 }
 
 
-/* T103 button typography: bring labels into the button body */
+/* T104 button typography: bring labels into the button body */
 button,.ui-btn,.control-select>button{
  display:inline-flex;
  align-items:center;
@@ -761,8 +761,37 @@ button>span,button>svg,.ui-btn>span,.ui-btn>svg{flex:0 0 auto}
  nav button{padding-left:5px!important;padding-right:5px!important;font-size:10.5px}
 }
 </style>
-<body class="auth-required"><section id="authGate"><div class="auth-brand"><div class="auth-logo">P<span>.</span></div><div class="auth-wordmark">POINTS</div><p>每一分，都有迹可循。</p></div><div id="authGateSlot"></div><script>document.addEventListener("DOMContentLoaded",function(){var gate=document.getElementById("authGateSlot"),panel=document.getElementById("cloudAuth");if(gate&&panel)gate.appendChild(panel);});</script><div class="auth-foot">邮箱登录 · 个人数据 · 云端同步</div></section><main class="app">
-<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T103</div></div><div class="sub">个人云端同步 · T103</div></header>
+
+<style id="points-monochrome-jelly-t104">
+:root{color-scheme:light;--ink:#111;--muted:#777;--line:#e6e6e6;--paper:#f5f5f5;--white:#fff;--green:#333;--green-bg:#ededed;--red:#111;--red-bg:#e9e9e9}
+*,*::before,*::after{filter:grayscale(1)!important}
+html,body{background:#f5f5f5!important;color:#111!important}
+.app{max-width:1000px}
+header .brand{letter-spacing:2.8px}
+.app-version{color:#777}
+.hero{background:radial-gradient(circle at 88% 12%,#444 0,transparent 34%),linear-gradient(135deg,#242424,#080808)!important;border:1px solid #333;border-radius:26px;box-shadow:0 16px 38px #00000014,inset 0 1px #ffffff20}
+.stat,.member,.panel{background:#fff!important;border:1px solid #e6e6e6!important;border-radius:21px;box-shadow:0 5px 20px #00000009}
+.stat:nth-child(2) strong,.stat:nth-child(3) strong,.positive,.negative{color:#222!important}
+.avatar{background:#171717!important;color:#fff!important;border-radius:15px}
+.actions button,.outline,.field,.control-select>button,.ui-btn.secondary{background:#fff!important;color:#111!important;border:1px solid #dedede!important;border-radius:14px}
+.actions button:nth-child(2),.actions button:nth-child(3),.actions .plus,.ui-btn.success,.ui-btn.danger{background:#ededed!important;color:#111!important;border-color:#dedede!important}
+.plain,.ui-btn.primary{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:14px}
+nav{background:rgba(255,255,255,.92)!important;border-top:1px solid #e5e5e5;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}
+nav button.active{background:#111!important;color:#fff!important;border:1px solid #111!important}
+.modal{background:rgba(255,255,255,.97)!important;color:#111!important;border:1px solid #fff!important;border-radius:24px}
+.modal-bg{background:rgba(0,0,0,.42)!important}
+.update-center,.update-status-box,.update-result,.auth-card{background:#fff!important;border-color:#e5e5e5!important;color:#111!important}
+.update-center:before{background:radial-gradient(circle,#e5e5e5,transparent 70%)!important}
+button,.ui-btn,.actions button,.stat,.member,.panel,.hero,.modal,nav button{transition:transform .42s cubic-bezier(.2,1.45,.35,1),box-shadow .3s ease,border-radius .3s ease,background .2s ease!important;transform-origin:center}
+button:active,.ui-btn:active,.actions button:active,nav button:active{transform:scale(.93,.91)!important;transition-duration:.12s!important}
+@media(hover:hover){.stat:hover,.member:hover,.panel:hover{transform:translateY(-2px) scale(1.012);box-shadow:0 12px 28px #00000010!important}.button:hover,button:hover{transform:translateY(-1px) scale(1.015)}}
+.page-view.active .hero,.page-view.active .stat,.page-view.active .panel,.page-view.active .member{animation:jellyEnter .62s cubic-bezier(.2,1.4,.35,1) both}
+@keyframes jellyEnter{0%{opacity:0;transform:translateY(12px) scale(.94,.92)}62%{opacity:1;transform:translateY(-2px) scale(1.018,1.025)}82%{transform:translateY(1px) scale(.995,.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+\n<body class="auth-required"><section id="authGate"><div class="auth-brand"><div class="auth-logo">P<span>.</span></div><div class="auth-wordmark">POINTS</div><p>每一分，都有迹可循。</p></div><div id="authGateSlot"></div><script>document.addEventListener("DOMContentLoaded",function(){var gate=document.getElementById("authGateSlot"),panel=document.getElementById("cloudAuth");if(gate&&panel)gate.appendChild(panel);});</script><div class="auth-foot">邮箱登录 · 个人数据 · 云端同步</div></section><main class="app">
+<header><div><div class="brand">POINTS<span> / SCORE</span></div><div class="app-version">T104</div></div><div class="sub">个人云端同步 · T104</div></header>
 <section class="panel" id="cloudAuth" style="padding:18px;margin:0 0 18px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><b>邮箱账号</b><div class="muted" id="cloudStatus">尚未登录 · 等待 Supabase 项目配置</div></div>
@@ -812,7 +841,7 @@ button>span,button>svg,.ui-btn>span,.ui-btn>svg{flex:0 0 auto}
    </div>
   </div>
   <button class="plain ui-btn primary update-check-button" id="accountCheckUpdate" type="button">检查更新</button>
-  <div id="updateStatus" class="update-status-box" role="status">当前版本 T103。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
+  <div id="updateStatus" class="update-status-box" role="status">当前版本 T104。检查 GitHub 官方正式版；下载后由安卓系统确认覆盖安装，无需卸载。</div>
   <section id="updateResult" hidden class="update-release-card">
    <div class="update-release-top">
     <div><span class="update-release-label">正式版本</span><b id="updateVersion">发现新版本</b></div>
@@ -838,7 +867,7 @@ button>span,button>svg,.ui-btn>span,.ui-btn>svg{flex:0 0 auto}
 <section class="page-view" data-view="audit"><div class="section-head"><h2>操作记录</h2><span class="sub">最近 50 条</span></div><section class="panel" id="auditHistory"></section></section>
 </main>
 <nav id="mainNav"><button class="active" type="button" data-page="overview">◉ 总览</button><button type="button" data-page="rank">▤ 排行</button><button type="button" data-page="members">♙ 成员</button><button type="button" data-page="history">≡ 流水</button><button type="button" data-page="audit">≡ 操作</button><button type="button" data-page="account">◎ 账号</button></nav>
-<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T103 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
+<aside id="updateToast" aria-live="polite" aria-atomic="true"><div class="update-toast-head"><span class="update-toast-check">✓</span><div><b>更新完成</b><small id="updateToastVersion">POINTS T104 已成功安装</small></div><button type="button" id="updateToastClose" aria-label="关闭">×</button></div><div class="update-toast-label">本次更新内容</div><div id="updateToastNotes"></div></aside>
 <div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">添加成员</h3><label class="sub">成员名称</label><input class="field" id="nameInput" maxlength="24" placeholder="输入成员名称"><label class="sub" id="groupLabel">所属分组</label><input class="field" id="groupInput" maxlength="20" placeholder="例如：一班、二班、管理员组"><label class="sub hide" id="colorLabel">头像颜色</label><select class="field hide" id="colorInput"><option value="#111111">黑色</option><option value="#555555">深灰</option><option value="#777777">灰色</option><option value="#9a9a9a">浅灰</option><option value="#333333">炭黑</option></select><label class="sub" id="amountLabel">积分数值</label><input class="field" id="amountInput" type="number" min="1" max="99999" placeholder="例如 10"><label class="sub hide" id="noteLabel">备注（选填）</label><input class="field hide" id="noteInput" maxlength="80" placeholder="例如：完成任务、迟到"><div class="modal-actions"><button class="outline" id="deleteMember" style="display:none">删除成员</button><button class="outline" id="cancel">取消</button><button class="plain" id="confirm">确认</button></div></div></div>
 <div class="modal-bg" id="detailModal"><div class="modal" style="max-height:85dvh;overflow:auto"><div style="display:flex;justify-content:space-between"><h3 id="detailName">成员详情</h3><button class="outline" id="closeDetail">关闭</button></div><div class="hero" style="margin:8px 0 14px;padding:20px"><div><small>MEMBER TOTAL POINTS</small><div class="total" id="detailPoints">0</div></div></div><div class="stats"><div class="stat"><label>累计加分</label><strong id="detailEarned">0</strong></div><div class="stat"><label>累计扣分</label><strong id="detailSpent">0</strong></div><div class="stat"><label>记录次数</label><strong id="detailCount">0</strong></div></div><div class="section-head"><h2>全部积分记录</h2></div><section class="panel" id="detailHistory"></section></div></div><script>
 const KEY='points-v1';let data=JSON.parse(localStorage.getItem(KEY)||'null')||{members:[],logs:[]};data.settings=Object.assign({maxAdd:99999,maxDeduct:99999},data.settings||{});data.audit=Array.isArray(data.audit)?data.audit:[];let mode='member',target=null;let adminMode=true;
