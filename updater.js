@@ -2,10 +2,10 @@ import { FileTransfer } from '@capacitor/file-transfer';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { FileOpener } from '@capacitor-community/file-opener';
 
-const APP_VERSION = 'T106';
+const APP_VERSION = 'T107';
 const REPOSITORY = 'kna58765-cpu/Points';
 const RELEASE_API = 'https://api.github.com/repos/' + REPOSITORY + '/releases?per_page=10';
-const T106_NOTES = '• 更新版本号与应用内更新识别\\n• 保留个人账号云端同步与积分记录\\n• 不包含团队协作功能\\n• 保留固定签名，支持覆盖安装';
+const T107_NOTES = '• 更新版本号与应用内更新识别\\n• 保留个人账号云端同步与积分记录\\n• 不包含团队协作功能\\n• 保留固定签名，支持覆盖安装';
 
 function versionNumber(value) {
   const match = String(value || '').match(/T?(\d+)(?:\.(\d+))?/i);
@@ -79,7 +79,7 @@ export function consumeInstalledUpdate() {
   if (installed && installed !== APP_VERSION) {
     info = pending?.version === APP_VERSION
       ? pending
-      : { version: APP_VERSION, notes: T106_NOTES };
+      : { version: APP_VERSION, notes: T107_NOTES };
   }
 
   // A cancelled installation must not leave a stale "pending" success notice.
